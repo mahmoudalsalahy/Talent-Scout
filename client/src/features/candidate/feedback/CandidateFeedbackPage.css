@@ -1,0 +1,600 @@
+/* ============================================
+   CANDIDATE FEEDBACK PAGE (Public)
+   Standalone page — no sidebar, no auth nav.
+   Dark glass card on gradient background.
+   ============================================ */
+
+.cfb-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 48px;
+  font-family: "Inter", "Source Sans 3", "Segoe UI", sans-serif;
+  color: #e5e7eb;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Branding header ---- */
+
+.cfb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 0 8px;
+  text-decoration: none;
+  cursor: default;
+  user-select: none;
+}
+
+.cfb-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.cfb-brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #e5e7eb;
+}
+
+/* ---- Glass card ---- */
+
+.cfb-card {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 24px;
+  border-radius: 24px;
+  padding: 36px 32px 40px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* ---- Top: job title + match badge ---- */
+
+.cfb-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cfb-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(167, 243, 208, 0.92);
+  margin-bottom: 6px;
+}
+
+.cfb-job-title {
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.cfb-match-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cfb-match-badge--strong {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  color: #86efac;
+}
+
+.cfb-match-badge--moderate {
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(234, 179, 8, 0.50);
+  color: #fde68a;
+}
+
+.cfb-match-badge--needs {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.50);
+  color: #93c5fd;
+}
+
+/* ---- Greeting / personal message ---- */
+
+.cfb-greeting {
+  margin-bottom: 28px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.cfb-greeting-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.cfb-greeting-text {
+  font-size: 14.5px;
+  color: #94a3b8;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ---- Section blocks ---- */
+
+.cfb-section {
+  margin-bottom: 28px;
+}
+
+.cfb-section:last-child {
+  margin-bottom: 0;
+}
+
+.cfb-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cfb-section-desc {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.cfb-section-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ---- Skill tag chips ---- */
+
+.cfb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cfb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cfb-tag--found {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.40);
+  color: #86efac;
+}
+
+.cfb-tag--improve {
+  background: rgba(100, 116, 139, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #cbd5e1;
+}
+
+/* ---- Learning tip box ---- */
+
+.cfb-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+}
+
+.cfb-tip-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #60a5fa;
+  margin-top: 1px;
+}
+
+.cfb-tip-text {
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.cfb-tip-text strong {
+  color: #60a5fa;
+}
+
+/* ---- Strengths / highlights list ---- */
+
+.cfb-strengths {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+
+.cfb-strength {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #d1d5db;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.cfb-strength-bullet {
+  color: #4ade80;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cfb-strength-text {
+  flex: 1;
+}
+
+/* ---- Suggestions list ---- */
+
+.cfb-suggestions {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.cfb-suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #d1d5db;
+}
+
+.cfb-suggestion-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cfb-suggestion-text {
+  flex: 1;
+}
+
+/* ---- Encouraging closing ---- */
+
+.cfb-closing {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 8px 0 4px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.06), rgba(59, 130, 246, 0.06));
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.cfb-closing .cfb-section-icon {
+  color: #f472b6;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cfb-closing-text {
+  font-size: 14.5px;
+  color: #94a3b8;
+  line-height: 1.7;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ---- Divider ---- */
+
+.cfb-divider {
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  margin: 28px 0;
+}
+
+/* ---- Footer ---- */
+
+.cfb-footer {
+  text-align: center;
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.65;
+  margin-top: 4px;
+}
+
+.cfb-footer-line {
+  margin-bottom: 2px;
+}
+
+/* ---- Loading state ---- */
+
+.cfb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 72px 0;
+}
+
+.cfb-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(148, 163, 184, 0.25);
+  border-top-color: rgba(167, 243, 208, 0.85);
+  border-radius: 50%;
+  animation: cfb-spin 0.75s linear infinite;
+}
+
+@keyframes cfb-spin {
+  to { transform: rotate(360deg); }
+}
+
+.cfb-loading-text {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* ---- Error state ---- */
+
+.cfb-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.cfb-error-icon {
+  width: 48px;
+  height: 48px;
+  color: #6b7280;
+}
+
+.cfb-error-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.cfb-error-text {
+  font-size: 14px;
+  color: #9ca3af;
+  max-width: 380px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   LIGHT MODE
+   Mirrors the dark styles above with readable,
+   on-brand colors. Gated on the global
+   [data-theme="light"] flag set by ThemeContext,
+   so the dark defaults are untouched.
+   ============================================ */
+
+:root[data-theme="light"] .cfb-page {
+  color: #2f3034;
+}
+
+:root[data-theme="light"] .cfb-brand-name {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .cfb-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .cfb-eyebrow {
+  color: #0f766e;
+}
+
+:root[data-theme="light"] .cfb-job-title {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .cfb-match-badge--strong {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(22, 163, 74, 0.45);
+  color: #15803d;
+}
+
+:root[data-theme="light"] .cfb-match-badge--moderate {
+  background: rgba(234, 179, 8, 0.16);
+  border-color: rgba(202, 138, 4, 0.5);
+  color: #a16207;
+}
+
+:root[data-theme="light"] .cfb-match-badge--needs {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #1d4ed8;
+}
+
+:root[data-theme="light"] .cfb-greeting {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .cfb-greeting-title {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .cfb-greeting-text,
+:root[data-theme="light"] .cfb-section-desc,
+:root[data-theme="light"] .cfb-tip-text,
+:root[data-theme="light"] .cfb-closing-text {
+  color: #475569;
+}
+
+:root[data-theme="light"] .cfb-section-title {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .cfb-tag--found {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(22, 163, 74, 0.35);
+  color: #15803d;
+}
+
+:root[data-theme="light"] .cfb-tag--improve {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #475569;
+}
+
+:root[data-theme="light"] .cfb-tip {
+  background: rgba(59, 130, 246, 0.07);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+:root[data-theme="light"] .cfb-tip-icon,
+:root[data-theme="light"] .cfb-tip-text strong {
+  color: #2563eb;
+}
+
+:root[data-theme="light"] .cfb-strength {
+  color: #334155;
+  background: rgba(34, 197, 94, 0.07);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+:root[data-theme="light"] .cfb-strength-bullet {
+  color: #16a34a;
+}
+
+:root[data-theme="light"] .cfb-suggestion {
+  color: #334155;
+}
+
+:root[data-theme="light"] .cfb-suggestion-number {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+:root[data-theme="light"] .cfb-closing {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.07), rgba(59, 130, 246, 0.07));
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .cfb-closing .cfb-section-icon {
+  color: #db2777;
+}
+
+:root[data-theme="light"] .cfb-divider {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .cfb-footer {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .cfb-spinner {
+  border-color: rgba(15, 23, 42, 0.15);
+  border-top-color: #0d9488;
+}
+
+:root[data-theme="light"] .cfb-loading-text,
+:root[data-theme="light"] .cfb-error-text {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .cfb-error-icon {
+  color: #94a3b8;
+}
+
+:root[data-theme="light"] .cfb-error-title {
+  color: #1e293b;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 640px) {
+  .cfb-card {
+    padding: 28px 20px 32px;
+    border-radius: 18px;
+  }
+
+  .cfb-job-title {
+    font-size: 1.25rem;
+  }
+
+  .cfb-section-title {
+    font-size: 13px;
+  }
+
+  .cfb-tag {
+    font-size: 12px;
+    padding: 4px 11px;
+  }
+
+  .cfb-suggestion {
+    font-size: 13.5px;
+  }
+
+  .cfb-greeting {
+    padding: 16px 18px;
+  }
+
+  .cfb-greeting-title {
+    font-size: 16px;
+  }
+
+  .cfb-greeting-text {
+    font-size: 13.5px;
+  }
+
+  .cfb-closing {
+    padding: 16px 18px;
+  }
+}

@@ -1,0 +1,560 @@
+/* ── Page shell ─────────────────────────────────────────────────────────────
+   The outer .page gives flex:1 + padding-top from styles.css.
+   .interview-page narrows the content to a comfortable max-width and resets
+   the padding so the shell card sits tightly in the workspace. */
+.interview-page {
+  padding: 8px 16px 48px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* .glass resets background/border/shadow/radius from public-theme.css —
+   we only need to override padding here. */
+.interview-shell {
+  padding: 32px 36px !important;
+}
+
+@media (max-width: 640px) {
+  .interview-shell { padding: 20px 18px !important; }
+}
+
+/* ── Step progress stepper ───────────────────────────────────────────────── */
+.interview-stepper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.interview-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ts-text-muted);
+  white-space: nowrap;
+}
+
+.interview-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid var(--ts-border-soft, var(--mts-border));
+  background: transparent;
+  flex: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.interview-step-num svg {
+  width: 13px;
+  height: 13px;
+}
+
+.interview-step.is-active {
+  color: var(--ts-text-main);
+}
+
+.interview-step.is-active .interview-step-num {
+  background: var(--ts-accent, #18b6ad);
+  border-color: var(--ts-accent, #18b6ad);
+  color: #fff;
+}
+
+.interview-step.is-done .interview-step-num {
+  background: color-mix(in srgb, var(--ts-accent, #18b6ad) 14%, transparent);
+  border-color: var(--ts-accent, #18b6ad);
+  color: var(--ts-accent, #18b6ad);
+}
+
+.interview-step-label {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .interview-step-label { display: inline; }
+}
+
+.interview-step-line {
+  flex: 1;
+  min-width: 16px;
+  height: 2px;
+  background: var(--ts-border-soft, var(--mts-border));
+  margin: 0 8px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.interview-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ts-accent, #18b6ad);
+  margin: 0 0 6px;
+}
+
+.interview-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ts-border-soft, var(--mts-border));
+  margin-bottom: 24px;
+}
+
+.interview-title {
+  font-size: clamp(20px, 1.9rem, 28px) !important;
+  font-weight: 800 !important;
+  color: var(--ts-text-strong, var(--mts-text-strong)) !important;
+  margin-top: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.interview-subtitle {
+  color: var(--ts-text-muted, var(--mts-text-muted)) !important;
+  font-size: 14px !important;
+  margin-top: 4px !important;
+}
+
+/* ── Intro paragraph ─────────────────────────────────────────────────────── */
+.interview-intro {
+  color: var(--ts-text-muted);
+  margin-top: 0;
+  margin-bottom: 4px;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+/* ── Section headings (inside setup right column) ────────────────────────── */
+.interview-section-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ts-text-muted, var(--mts-text-muted));
+  margin: 0 0 12px;
+}
+
+.interview-section-heading--spaced {
+  margin-top: 24px;
+}
+
+/* ── Form fields — token-based so they adapt to both themes ─────────────── */
+.interview-field-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ts-text-muted, var(--mts-text-muted)) !important;
+}
+
+.interview-input {
+  background: var(--ts-surface-soft, var(--mts-surface)) !important;
+  border: 1px solid var(--ts-border-soft, var(--mts-border)) !important;
+  color: var(--ts-text-main, var(--mts-text)) !important;
+  border-radius: var(--ts-radius-sm, 8px) !important;
+  padding: 10px 12px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.interview-input::placeholder {
+  color: var(--ts-text-muted) !important;
+  opacity: 1;
+}
+
+.interview-input:focus {
+  outline: none !important;
+  border-color: var(--ts-accent, #18b6ad) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-accent, #18b6ad) 16%, transparent) !important;
+}
+
+.interview-submit-btn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.interview-upload-step {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ts-text-muted);
+  text-align: center;
+}
+
+/* ── Setup step (device check + identity) ─────────────────────────────────── */
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.15fr) minmax(280px, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.camera-card {
+  border-radius: var(--ts-radius-md, 12px);
+  border: 1px solid var(--ts-border-soft, var(--mts-border));
+  background: var(--ts-surface-soft, var(--mts-surface));
+  box-shadow: var(--ts-shadow-soft);
+  padding: 16px;
+  transition: border-color 0.25s;
+}
+
+.camera-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ts-text-muted);
+  margin: 0 0 12px;
+}
+
+.camera-card h2 svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ts-accent);
+}
+
+.device-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 14px;
+  color: var(--ts-text-main);
+}
+
+.device-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ts-warning);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-warning) 22%, transparent);
+}
+
+.device-dot.ready {
+  background: var(--ts-success);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-success) 22%, transparent);
+}
+
+.device-dot.error {
+  background: var(--ts-danger);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ts-danger) 22%, transparent);
+}
+
+.setup-tips {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.setup-tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ts-text-main);
+}
+
+.setup-tips svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--ts-accent);
+}
+
+/* ── Shared video surface ─────────────────────────────────────────────────── */
+.live-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ts-radius-sm);
+  overflow: hidden;
+  background: #05080f;
+  border: 1px solid var(--ts-border-strong);
+  box-shadow: var(--ts-shadow-soft);
+}
+
+.live-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirror the local preview like every video-call app does. */
+  transform: scaleX(-1);
+  background: #05080f;
+}
+
+.live-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 13px;
+  text-align: center;
+  padding: 16px;
+}
+
+.live-video-placeholder svg {
+  width: 34px;
+  height: 34px;
+  opacity: 0.7;
+}
+
+/* ── Live step ────────────────────────────────────────────────────────────── */
+.live-stage {
+  margin-top: 20px;
+}
+
+.live-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ts-text-muted);
+}
+
+.live-progress > span {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ts-surface-muted);
+  border: 1px solid var(--ts-border-soft);
+  overflow: hidden;
+}
+
+.live-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ts-accent), var(--ts-accent-secondary));
+  transition: width 0.35s ease;
+}
+
+.live-question-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 20px 28px;
+  background: linear-gradient(180deg, rgba(2, 6, 14, 0.88), rgba(2, 6, 14, 0));
+  z-index: 2;
+}
+
+.live-question-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.92);
+  margin-bottom: 8px;
+}
+
+.live-question-text {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.1rem + 0.5vw, 22px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  max-width: 760px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Animated "AI is speaking" bars */
+.speaking-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.speaking-bars span {
+  width: 3px;
+  height: 100%;
+  background: var(--ts-accent-strong);
+  border-radius: 2px;
+  transform-origin: center;
+  animation: speak 0.9s ease-in-out infinite;
+}
+
+.speaking-bars span:nth-child(2) { animation-delay: 0.15s; }
+.speaking-bars span:nth-child(3) { animation-delay: 0.3s; }
+.speaking-bars span:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes speak {
+  0%, 100% { transform: scaleY(0.35); }
+  50%       { transform: scaleY(1); }
+}
+
+/* Bottom status bar overlaid on the video */
+.live-status-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: linear-gradient(0deg, rgba(2, 6, 14, 0.9), rgba(2, 6, 14, 0));
+  z-index: 2;
+}
+
+.rec-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.rec-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: recpulse 1.2s ease-in-out infinite;
+}
+
+@keyframes recpulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50%       { opacity: 0.55; box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+}
+
+.live-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(2, 6, 14, 0.55);
+  border: 1px solid rgba(226, 232, 240, 0.28);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-left: auto;
+}
+
+.live-timer.low {
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.65);
+  background: rgba(127, 29, 29, 0.4);
+}
+
+.live-status-bar .btn {
+  flex: none;
+}
+
+/* Busy overlay while a segment uploads / analysis starts */
+.live-busy-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(2, 6, 14, 0.66);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+.live-hint {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ts-text-muted);
+  text-align: center;
+}
+
+.live-retry {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Done / Complete screen ──────────────────────────────────────────────── */
+.interview-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 24px 48px;
+  gap: 12px;
+}
+
+.interview-complete-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ts-accent, #18b6ad);
+  background: color-mix(in srgb, var(--ts-accent, #18b6ad) 12%, transparent);
+  border: 2px solid color-mix(in srgb, var(--ts-accent, #18b6ad) 35%, transparent);
+  margin-bottom: 12px;
+}
+
+.interview-complete-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.interview-complete h2 {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: var(--ts-text-strong, var(--mts-text-strong)) !important;
+  margin: 0 !important;
+}
+
+.interview-complete p {
+  color: var(--ts-text-muted, var(--mts-text-muted)) !important;
+  max-width: 46ch;
+  line-height: 1.65;
+  margin: 0 !important;
+}
+
+.interview-complete .btn {
+  margin-top: 12px;
+}
+
+/* ── Motion preferences ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .speaking-bars span,
+  .rec-dot,
+  .live-progress-fill {
+    animation: none;
+    transition: none;
+  }
+  .speaking-bars span { transform: scaleY(0.7); }
+}

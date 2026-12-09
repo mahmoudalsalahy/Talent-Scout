@@ -1,0 +1,554 @@
+/*
+ * rtl-workspace.css
+ * Comprehensive Arabic/RTL support for the Talent Scout workspace.
+ *
+ * Covers:
+ *   1. Arabic typography — font, line-height, letter-spacing
+ *   2. Text direction in form inputs/textareas
+ *   3. Directional icon flipping (back arrows, chevrons, navigation arrows)
+ *   4. Remaining component-level RTL fixes not covered by logical CSS properties
+ *   5. Number/date display direction
+ *
+ * The workspace sidebar, padding, and border already use CSS logical properties
+ * (inset-inline-start, padding-inline-start, border-inline-end) so they flip
+ * automatically — no overrides needed for those.
+ */
+
+/* ── 1. Arabic Typography ─────────────────────────────────────────────────── */
+
+/* When the page language is Arabic, switch to the Arabic font stack and
+   increase line-height for better Arabic text readability. */
+:root[lang="ar"],
+html[lang="ar"] {
+  font-family: var(--font-arabic, "Tajawal", "Noto Sans Arabic", sans-serif);
+}
+
+[dir="rtl"],
+[dir="rtl"] body {
+  font-family: var(--font-arabic, "Tajawal", "Noto Sans Arabic", sans-serif);
+}
+
+/* Arabic text needs more vertical breathing room than Latin */
+[dir="rtl"] body,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] div,
+[dir="rtl"] li,
+[dir="rtl"] td,
+[dir="rtl"] th,
+[dir="rtl"] label,
+[dir="rtl"] button {
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* Headings in Arabic need slightly more line-height */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+/* Sidebar labels, nav labels — enforce Arabic font in sidebar */
+[dir="rtl"] .mts-sidebar-label,
+[dir="rtl"] .mts-sidebar-meta,
+[dir="rtl"] .mts-sidebar-eyebrow,
+[dir="rtl"] .mts-sidebar-title,
+[dir="rtl"] .mts-sidebar-description,
+[dir="rtl"] .mts-sidebar-user-name,
+[dir="rtl"] .mts-sidebar-user-role,
+[dir="rtl"] .mts-sidebar-logout-label,
+[dir="rtl"] .mts-sidebar-settings-label {
+  font-family: var(--font-arabic, "Tajawal", "Noto Sans Arabic", sans-serif);
+  letter-spacing: 0;
+}
+
+/* ── 2. Form Inputs — Text Direction ─────────────────────────────────────── */
+
+/* Inputs and textareas use dir="auto" so Arabic text flows RTL and
+   English/numeric text flows LTR within the same field naturally.
+   The text-align follows the start of the writing direction. */
+[dir="rtl"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: start;
+  direction: rtl;
+}
+
+/* Placeholder text alignment */
+[dir="rtl"] input::placeholder,
+[dir="rtl"] textarea::placeholder {
+  text-align: start;
+}
+
+/* Search inputs often have an icon on the left in LTR — flip padding */
+[dir="rtl"] input[type="search"] {
+  padding-inline-start: 36px;
+  padding-inline-end: 12px;
+}
+
+/* ── 3. Directional Icon Flipping ────────────────────────────────────────── */
+
+/* Generic back/prev arrow buttons — mirror the arrow */
+[dir="rtl"] .back-btn svg,
+[dir="rtl"] .btn-back svg,
+[dir="rtl"] [class*="back-btn"] svg,
+[dir="rtl"] [class*="btn-back"] svg,
+[dir="rtl"] [class*="prev-btn"] svg,
+[dir="rtl"] [class*="btn-prev"] svg {
+  transform: scaleX(-1);
+}
+
+/* Next/forward buttons */
+[dir="rtl"] [class*="next-btn"] svg,
+[dir="rtl"] [class*="btn-next"] svg,
+[dir="rtl"] [class*="forward-btn"] svg {
+  transform: scaleX(-1);
+}
+
+/* Logout icon (points left in LTR → should point right in RTL to exit) */
+[dir="rtl"] .mts-sidebar-logout-icon {
+  transform: scaleX(-1);
+}
+
+/* Breadcrumb separators — already handled in public-theme.css,
+   but restating here for clarity and completeness */
+[dir="rtl"] .mts-topbar-breadcrumb-sep svg,
+[dir="rtl"] [class*="breadcrumb-sep"] svg,
+[dir="rtl"] [class*="breadcrumb-arrow"] svg {
+  transform: scaleX(-1);
+}
+
+/* Pipeline/stage chevrons that indicate direction */
+[dir="rtl"] [class*="stage-arrow"] svg,
+[dir="rtl"] [class*="pipeline-arrow"] svg {
+  transform: scaleX(-1);
+}
+
+/* External link arrows */
+[dir="rtl"] [class*="external-link"] svg,
+[dir="rtl"] [class*="link-arrow"] svg {
+  transform: scaleX(-1);
+}
+
+/* Sort direction arrows in tables — keep them visually sensible */
+[dir="rtl"] [class*="sort-asc"] svg,
+[dir="rtl"] [class*="sort-desc"] svg {
+  /* vertical arrows — don't flip */
+}
+
+/* ── 4. Workspace Topbar ─────────────────────────────────────────────────── */
+
+/* Topbar action cluster: language switcher + theme toggle appear on the
+   correct end in RTL because they use flex with start/end alignment.
+   No override needed — but ensure breadcrumb reads start→end */
+[dir="rtl"] .mts-workspace-topbar {
+  direction: rtl;
+}
+
+/* ── 5. Kebab / Dropdown Menus ───────────────────────────────────────────── */
+
+/* Kebab menus that are right-aligned in LTR become left-aligned in RTL */
+[dir="rtl"] [class*="kebab-menu"],
+[dir="rtl"] [class*="dropdown-menu"],
+[dir="rtl"] [class*="context-menu"],
+[dir="rtl"] [class*="action-menu"] {
+  text-align: start;
+  direction: rtl;
+}
+
+/* Menu item icons + labels */
+[dir="rtl"] [role="menu"] [role="menuitem"] {
+  flex-direction: row;
+  text-align: start;
+}
+
+/* ── 6. Cards and Job Listings ───────────────────────────────────────────── */
+
+[dir="rtl"] [class*="-card"],
+[dir="rtl"] [class*="job-card"],
+[dir="rtl"] [class*="role-card"],
+[dir="rtl"] [class*="applicant-card"] {
+  text-align: start;
+}
+
+/* Skill/tag chips — inline-flex, start direction */
+[dir="rtl"] [class*="-chip"],
+[dir="rtl"] [class*="-badge"],
+[dir="rtl"] [class*="-tag"] {
+  direction: rtl;
+}
+
+/* Status badges — don't flip, they're symmetric */
+
+/* ── 7. Tables ───────────────────────────────────────────────────────────── */
+
+[dir="rtl"] table {
+  direction: rtl;
+  text-align: start;
+}
+
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: start;
+}
+
+/* ── 8. Notification / Toast Positioning ────────────────────────────────── */
+
+/* Toast notifications positioned at the bottom-right in LTR
+   should appear at bottom-left in RTL (i.e., the "start" side) */
+[dir="rtl"] [class*="notification-overlay"],
+[dir="rtl"] [class*="toast-container"] {
+  right: auto;
+  left: var(--toast-margin, 24px);
+}
+
+/* ── 9. Modal / Dialog ───────────────────────────────────────────────────── */
+
+[dir="rtl"] [role="dialog"],
+[dir="rtl"] [class*="-modal"],
+[dir="rtl"] [class*="modal-body"] {
+  text-align: start;
+  direction: rtl;
+}
+
+/* Close button — stays at the start (right) side in RTL */
+[dir="rtl"] [class*="modal-close"],
+[dir="rtl"] [class*="modal-toolbar"] {
+  direction: rtl;
+}
+
+/* ── 10. Sidebar Settings Modal ─────────────────────────────────────────── */
+
+[dir="rtl"] .mts-profile-modal,
+[dir="rtl"] .mts-settings-modal {
+  direction: rtl;
+}
+
+[dir="rtl"] .mts-profile-modal-toolbar,
+[dir="rtl"] .mts-settings-modal-toolbar {
+  direction: rtl;
+  flex-direction: row-reverse;
+}
+
+/* ── 11. Filter / Sort Controls ─────────────────────────────────────────── */
+
+[dir="rtl"] [class*="filter-bar"],
+[dir="rtl"] [class*="filters-row"],
+[dir="rtl"] [class*="sort-row"],
+[dir="rtl"] [class*="search-bar"] {
+  direction: rtl;
+  text-align: start;
+}
+
+/* Filter chips / pill buttons */
+[dir="rtl"] [class*="filter-chip"],
+[dir="rtl"] [class*="filter-btn"] {
+  direction: rtl;
+}
+
+/* ── 12. Progress / Steps ────────────────────────────────────────────────── */
+
+/* Multi-step flows: step connector lines go right-to-left */
+[dir="rtl"] [class*="step-connector"],
+[dir="rtl"] [class*="steps-line"] {
+  transform: scaleX(-1);
+}
+
+/* ── 13. Score / Rating Bars ─────────────────────────────────────────────── */
+
+/* Horizontal score/progress bars fill from right in RTL */
+[dir="rtl"] [class*="score-bar"] > [class*="-fill"],
+[dir="rtl"] [class*="progress-bar"] > [class*="-fill"],
+[dir="rtl"] [class*="match-bar"] > [class*="-fill"] {
+  transform-origin: right center;
+}
+
+/* ── 14. Number and Date Display ─────────────────────────────────────────── */
+
+/* Numeric values (stats, counts) should display LTR even in RTL pages
+   to maintain correct digit order */
+[dir="rtl"] [class*="-number"],
+[dir="rtl"] [class*="-count"],
+[dir="rtl"] [class*="-stat-value"],
+[dir="rtl"] [class*="stat-number"],
+[dir="rtl"] [class*="-metric"] {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 15. Analytics / Charts ──────────────────────────────────────────────── */
+
+/* Chart containers — Recharts/Chart.js render internally as SVG/Canvas
+   which are not affected by CSS direction. Keep the wrapper neutral. */
+[dir="rtl"] [class*="recharts-wrapper"],
+[dir="rtl"] [class*="chart-wrapper"],
+[dir="rtl"] [class*="chart-container"] {
+  direction: ltr;
+}
+
+/* Chart legend text should still be RTL-readable */
+[dir="rtl"] [class*="recharts-legend"],
+[dir="rtl"] [class*="chart-legend"] {
+  direction: rtl;
+  text-align: start;
+}
+
+/* ── 16. Settings Page ───────────────────────────────────────────────────── */
+
+[dir="rtl"] [class*="settings-"],
+[dir="rtl"] [class*="-settings"] {
+  text-align: start;
+  direction: rtl;
+}
+
+/* Form groups in settings */
+[dir="rtl"] [class*="settings-"] label,
+[dir="rtl"] [class*="settings-"] legend {
+  text-align: start;
+}
+
+/* ── 17. Interview / Assessment Pages ───────────────────────────────────── */
+
+/* Question text in assessments and interviews */
+[dir="rtl"] [class*="question-text"],
+[dir="rtl"] [class*="assessment-question"],
+[dir="rtl"] [class*="interview-question"] {
+  text-align: start;
+  direction: rtl;
+}
+
+/* Answer options */
+[dir="rtl"] [class*="answer-option"],
+[dir="rtl"] [class*="quiz-option"] {
+  text-align: start;
+  direction: rtl;
+}
+
+/* ── 18. CV / Resume Upload Area ─────────────────────────────────────────── */
+
+[dir="rtl"] [class*="cv-upload"],
+[dir="rtl"] [class*="resume-upload"],
+[dir="rtl"] [class*="file-upload"] {
+  text-align: center; /* centered upload zones don't flip */
+}
+
+[dir="rtl"] [class*="upload-label"],
+[dir="rtl"] [class*="drop-hint"] {
+  text-align: center;
+}
+
+/* ── 19. Responsive — small screens ─────────────────────────────────────── */
+
+@media (max-width: 860px) {
+  /* On mobile the sidebar stacks vertically — RTL text alignment applies */
+  [dir="rtl"] .mts-sidebar-nav,
+  [dir="rtl"] .workspace-nav {
+    direction: rtl;
+    text-align: start;
+  }
+}
+
+/* ── 20. Focus rings — ensure they're visible and not cropped in RTL ─────── */
+
+[dir="rtl"] *:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ── 21. Pipeline page ────────────────────────────────────────────────────── */
+
+/* Stage list items — text reads RTL */
+[dir="rtl"] .pipeline-stage-list {
+  direction: rtl;
+}
+
+[dir="rtl"] .pipeline-stage-card {
+  text-align: start;
+}
+
+/* Stage action buttons row — reverse order so primary is on the right */
+[dir="rtl"] .pipeline-stage-actions {
+  flex-direction: row-reverse;
+}
+
+/* Chevron icon inside stage action buttons — flip to point left */
+[dir="rtl"] .pipeline-stage-actions .rec-jobs-btn svg,
+[dir="rtl"] .pipeline-next-button svg {
+  transform: scaleX(-1);
+}
+
+/* Next action card */
+[dir="rtl"] .pipeline-next-card {
+  direction: rtl;
+  text-align: start;
+}
+
+/* Hero actions bar — reverse button order */
+[dir="rtl"] .pipeline-hero-actions {
+  flex-direction: row-reverse;
+}
+
+/* Back button chevron — flip arrow */
+[dir="rtl"] .pipeline-hero-actions .rec-jobs-btn--ghost svg:first-child {
+  transform: scaleX(-1);
+}
+
+/* Sidebar checklist — RTL text */
+[dir="rtl"] .pipeline-checklist-card ul {
+  direction: rtl;
+}
+
+[dir="rtl"] .pipeline-checklist-card li {
+  flex-direction: row-reverse;
+  text-align: start;
+}
+
+[dir="rtl"] .pipeline-checklist-card p {
+  text-align: start;
+}
+
+/* Job picker label */
+[dir="rtl"] .pipeline-job-picker {
+  flex-direction: row-reverse;
+}
+
+/* ── 22. Job Details — actions bar and stats card ─────────────────────────── */
+
+/* Actions bar — reverse button layout */
+[dir="rtl"] .job-details-actions {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .job-details-actions-left {
+  flex-direction: row-reverse;
+}
+
+/* Stats grid — right-to-left flow */
+[dir="rtl"] .job-details-stats-card {
+  direction: rtl;
+  text-align: start;
+}
+
+[dir="rtl"] .job-details-stats-title {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .job-details-stats-grid {
+  direction: rtl;
+}
+
+/* Header — align text to start */
+[dir="rtl"] .jd-page-v3 .job-details-header {
+  flex-direction: row-reverse;
+  text-align: start;
+}
+
+[dir="rtl"] .jd-page-v3 .job-details-eyebrow,
+[dir="rtl"] .jd-page-v3 .job-details-title,
+[dir="rtl"] .jd-page-v3 .job-details-company {
+  text-align: start;
+}
+
+/* Date fields */
+[dir="rtl"] .jd-page-v3 .job-details-date {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Meta tags row */
+[dir="rtl"] .jd-page-v3 .job-details-meta {
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .jd-page-v3 .job-details-meta-tag {
+  flex-direction: row-reverse;
+}
+
+/* Section titles */
+[dir="rtl"] .jd-page-v3 .job-details-section-title {
+  flex-direction: row-reverse;
+  text-align: start;
+}
+
+/* Salary card */
+[dir="rtl"] .jd-page-v3 .job-details-salary-card {
+  text-align: start;
+}
+
+/* List items — bullet on the right */
+[dir="rtl"] .jd-page-v3 .job-details-list-item {
+  flex-direction: row-reverse;
+}
+
+/* Skills tags — flow from right */
+[dir="rtl"] .jd-page-v3 .job-details-skills {
+  justify-content: flex-end;
+}
+
+/* ── 23. Create-job form — fieldset legends, hints, add-btn, list rows ────── */
+
+/* Fieldset legend — align to logical start (right in RTL) */
+[dir="rtl"] .cj-page-v3 .profile-fieldset legend,
+[dir="rtl"] .profile-fieldset legend {
+  text-align: start;
+  direction: rtl;
+}
+
+/* Fieldset hint text */
+[dir="rtl"] .cj-page-v3 .profile-fieldset-hint,
+[dir="rtl"] .profile-fieldset-hint {
+  text-align: start;
+  direction: rtl;
+}
+
+/* All labels inside cj forms */
+[dir="rtl"] .cj-page-v2 label,
+[dir="rtl"] .cj-page-v3 label {
+  text-align: start;
+}
+
+/* Add-button (+): icon appears before text in LTR; in RTL the icon should
+   remain visually on the left (the "start" of the button) — row-reverse
+   places it after the text in DOM order which is after in RTL = left side. */
+[dir="rtl"] .cj-page-v2 .cj-add-btn,
+[dir="rtl"] .cj-page-v3 .cj-add-btn {
+  flex-direction: row-reverse;
+  align-self: flex-start;
+}
+
+/* List rows: grid is "1fr auto" — in RTL the auto column (remove button)
+   should be at the logical end (visual left). Set direction to flip the grid. */
+[dir="rtl"] .cj-page-v2 .cj-list-row,
+[dir="rtl"] .cj-page-v3 .cj-list-row {
+  direction: rtl;
+}
+
+/* Remove button inside list rows */
+[dir="rtl"] .cj-page-v2 .cj-list-remove,
+[dir="rtl"] .cj-page-v3 .cj-list-remove {
+  direction: ltr; /* keep icon orientation */
+}
+
+/* Field group labels inside profile-fieldset */
+[dir="rtl"] .cj-page-v3 .profile-fieldset .cj-field-label,
+[dir="rtl"] .cj-page-v2 .cj-field-label {
+  text-align: start;
+}
+
+/* ── 24. Breadcrumb — RTL segment order already handled by direction:rtl
+         on the topbar; only ensure text flows correctly ─────────────────── */
+
+[dir="rtl"] .mts-topbar-breadcrumb ol {
+  direction: rtl;
+}
+
+[dir="rtl"] .mts-topbar-breadcrumb-item {
+  direction: rtl;
+}

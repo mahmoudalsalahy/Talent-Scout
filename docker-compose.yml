@@ -1,0 +1,47 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: talentscout-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  minio:
+    image: minio/minio
+    container_name: talentscout-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    volumes:
+      - minio_data:/data
+
+  interview-ai-engine:
+    build:
+      context: ./ai_engine
+      dockerfile: Dockerfile.interview
+    container_name: talentscout-interview-ai
+    restart: unless-stopped
+    env_file:
+      - ./ai_engine/.env
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./ai_engine/uploads:/app/uploads
+      - ai_cache:/app/.cache
+    profiles:
+      - interview
+
+volumes:
+  redis_data:
+    name: talentscoutv4_redis_data
+  ai_cache:
+    name: talentscoutv4_ai_cache
+  minio_data:
+    name: talentscoutv4_minio_data

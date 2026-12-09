@@ -1,0 +1,31 @@
+{
+  "name": "talentscout",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "npm run build --workspace @talentscout/shared",
+    "dev:stack": "node scripts/run-dev-stack.js",
+    "dev:ai": "node scripts/run-ai-engine.js",
+    "dev:interview-ai": "node scripts/run-interview-ai.js",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:worker": "npm --prefix server run dev:worker",
+    "dev": "concurrently -n client,server -c cyan,green \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:full": "npm run dev:stack && concurrently -n client,server,worker,ai,interview -c cyan,green,magenta,yellow,blue \"npm run dev:client\" \"npm run dev:server\" \"npm run dev:worker\" \"npm run dev:ai\" \"npm run dev:interview-ai\"",
+    "build": "npm run build --workspace @talentscout/shared && npm run build --workspace @talentscout/client && npm run build --workspace @talentscout/server",
+    "start": "npm run start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  },
+  "dependencies": {
+    "file-type": "22.0.1",
+    "nodemailer": "8.0.11",
+    "vitest": "4.1.8"
+  }
+}

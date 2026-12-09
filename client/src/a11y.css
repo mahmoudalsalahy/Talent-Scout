@@ -1,0 +1,193 @@
+/* ============================================================
+   Global accessibility & polish layer
+   Loaded last so it wins specificity ties for cross-cutting rules.
+   Implements the highest-impact items from Ux-skill.md:
+   - Visible focus rings on every interactive element (keyboard only)
+   - Skip-to-main-content link
+   - prefers-reduced-motion universal handling
+   - Touch-target floor on mobile
+   - Image safety (no overflow / no layout shift surprises)
+   ============================================================ */
+
+/* ---------- Focus management ----------------------------------
+   Modern pattern: hide the outline ONLY when the browser supports
+   `:focus-visible`, then force a strong, theme-aware ring on
+   keyboard focus. Browsers without `:focus-visible` support keep
+   their default UA outline so keyboard users never lose focus. */
+@supports selector(:focus-visible) {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not([tabindex="-1"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"]
+  ):focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex]:not([tabindex="-1"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"]
+):focus-visible {
+  outline: 2px solid var(--ts-accent-strong, #35d4c6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Light theme: use the primary accent at higher contrast for the ring. */
+:root[data-theme="light"]
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not([tabindex="-1"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"]
+  ):focus-visible {
+  outline-color: var(--ts-accent-strong, #0284c7);
+}
+
+/* Windows High-Contrast / forced-colors mode: always use the
+   system highlight color so the ring is visible regardless of
+   our token theme. */
+@media (forced-colors: active) {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not([tabindex="-1"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"]
+  ):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Skip-to-main-content link -------------------------
+   Visually hidden until the keyboard user tabs to it; then it
+   becomes a clearly visible link in the top-left corner. */
+.a11y-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--ts-accent, #18b6ad);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-200%);
+  transition: transform 0.18s ease;
+}
+
+.a11y-skip-link:focus,
+.a11y-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ---------- Touch-target floor (mobile only) ------------------
+   Apple HIG / Material recommend ≥44×44px. We only enforce on
+   pointer:coarse so desktop-dense UI is not affected. */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a.btn,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="submit"],
+  input[type="button"],
+  select {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Image safety -------------------------------------- */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  /* Prevent layout shift when alt text would be rendered */
+  font-style: italic;
+}
+
+/* ---------- Reduced motion (universal) ------------------------
+   Respect user OS preference: drop transitions, animations and
+   transforms across the entire app — including framer-motion
+   driven elements via the `animation: none` rule (framer still
+   updates inline transform, but durations effectively become 0
+   when transition-duration is forced to a near-zero value). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Visually-hidden helper (screen-reader only) ------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

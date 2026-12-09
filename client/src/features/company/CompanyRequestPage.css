@@ -1,0 +1,130 @@
+/* ============================================================
+   CompanyRequestPage — scoped polish layer
+   All rules scoped to .mts-company-request-page to avoid
+   touching the global public-theme.css rules.
+   Targets: eyebrow label, proof rows, requirements banner,
+   input focus rings, and the form CTA buttons.
+   ============================================================ */
+
+/* ── Eyebrow label above the main heading ── */
+.mts-company-request-page .co-req-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mts-accent-strong);
+  background: var(--mts-accent-tint, color-mix(in srgb, var(--mts-accent) 10%, transparent));
+  border: 1px solid color-mix(in srgb, var(--mts-accent) 22%, transparent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* ── Proof rows — make check icon teal + row feel more distinct ── */
+.mts-company-request-page .mts-company-proof-row {
+  background: color-mix(in srgb, var(--mts-surface) 90%, transparent);
+  border-color: color-mix(in srgb, var(--mts-accent) 18%, var(--mts-border));
+  gap: 14px;
+  transition: border-color 0.15s;
+}
+
+.mts-company-request-page .mts-company-proof-row:hover {
+  border-color: color-mix(in srgb, var(--mts-accent) 34%, var(--mts-border));
+}
+
+.mts-company-request-page .mts-company-proof-row svg {
+  width: 20px;
+  height: 20px;
+  color: var(--mts-accent-strong);
+  flex-shrink: 0;
+}
+
+/* ── Requirements checklist — teal-tinted info banner ── */
+.mts-company-request-page .mts-company-requirements {
+  background: color-mix(in srgb, var(--mts-accent) 7%, var(--mts-surface-soft));
+  border-color: color-mix(in srgb, var(--mts-accent) 18%, var(--mts-border));
+  border-top: 3px solid color-mix(in srgb, var(--mts-accent) 55%, transparent);
+}
+
+.mts-company-request-page .mts-company-requirements p {
+  color: var(--mts-accent-strong);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mts-company-request-page .mts-company-requirements svg {
+  color: var(--mts-accent-strong);
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mts-company-request-page .mts-company-requirements li {
+  color: var(--mts-text);
+}
+
+/* ── Premium input focus ring ── */
+.mts-company-request-page .mts-company-form .mts-input:focus,
+.mts-company-request-page .mts-company-form .mts-textarea:focus {
+  border-color: var(--mts-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mts-accent) 15%, transparent) !important;
+  outline: none !important;
+}
+
+/* ── Form CTA primary button ── */
+.mts-company-request-page .mts-btn-primary {
+  background: linear-gradient(135deg, var(--mts-accent), color-mix(in srgb, var(--mts-accent) 70%, var(--mts-primary)));
+  border-color: var(--mts-accent) !important;
+  color: #fff !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--mts-accent) 28%, transparent);
+  transition: opacity 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.mts-company-request-page .mts-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--mts-accent) 36%, transparent);
+  transform: translateY(-1px);
+}
+
+.mts-company-request-page .mts-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── Ghost / secondary button ── */
+.mts-company-request-page .mts-btn-secondary {
+  background: transparent !important;
+  border-color: var(--mts-border-strong) !important;
+  color: var(--mts-text-muted) !important;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.mts-company-request-page .mts-btn-secondary:hover:not(:disabled) {
+  background: var(--mts-surface-muted) !important;
+  border-color: var(--mts-border-strong) !important;
+  color: var(--mts-text) !important;
+}
+
+/* ── Card heading polish ── */
+.mts-company-request-page .mts-company-request-card-head h2 {
+  background: linear-gradient(
+    90deg,
+    var(--mts-text-strong),
+    color-mix(in srgb, var(--mts-text-strong) 70%, var(--mts-accent))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Keep text-fill visible for older Safari */
+@supports not (-webkit-text-fill-color: transparent) {
+  .mts-company-request-page .mts-company-request-card-head h2 {
+    color: var(--mts-text-strong);
+  }
+}

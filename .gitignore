@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+client/dist/
+server/dist/
+packages/*/dist/
+*.tsbuildinfo
+
+# Environment files (never commit real secrets)
+.env
+**/.env
+.env.local
+**/.env.local
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Logs and test artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+test-results/
+playwright-report/
+
+# Runtime / uploads
+uploads/
+server/uploads/*
+!server/uploads/.gitkeep
+ai_engine/uploads/
+
+# Python / AI artifacts & caches
+__pycache__/
+*.py[cod]
+.venv/
+.interview_venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+ai_engine/.cache/
+ai_engine/.tools/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local planning notes
+plan.md
+.cache/
+.tools/
+.run-logs/

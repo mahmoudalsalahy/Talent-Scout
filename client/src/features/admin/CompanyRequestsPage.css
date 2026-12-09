@@ -1,0 +1,477 @@
+/* ============================================================
+   CompanyRequestsPage — token-based styles
+   All surfaces/text use --mts-* / --ts-* tokens so the page
+   is fully adaptive between dark and light themes.
+   ============================================================ */
+
+/* ── Page wrapper ── */
+.cr-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  background: transparent;
+}
+
+/* ── Header band ── */
+.cr-header {
+  background: var(--mts-surface);
+  border: 1px solid var(--mts-border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: var(--mts-shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cr-header-copy { min-width: 0; }
+
+.cr-header-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mts-accent-strong, var(--ts-accent));
+  margin-bottom: 5px;
+}
+
+.cr-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--mts-text-strong);
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.cr-header-subtitle {
+  color: var(--mts-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ── Status filter ── */
+.cr-filter-select {
+  width: auto !important;
+  min-width: 160px !important;
+  height: 38px;
+  padding: 0 36px 0 12px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--mts-input-border, var(--mts-border)) !important;
+  background-color: var(--mts-input-bg, var(--mts-surface)) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 5.25 7 9l4-3.75' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 11px center !important;
+  background-size: 14px 14px !important;
+  color: var(--mts-text) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  text-transform: capitalize !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  min-height: 0 !important;
+}
+
+[dir="rtl"] .cr-filter-select {
+  padding: 0 12px 0 36px !important;
+  background-position: left 11px center !important;
+}
+
+.cr-filter-select option {
+  background: var(--mts-surface) !important;
+  color: var(--mts-text) !important;
+}
+
+/* ── Empty state ── */
+.cr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 24px;
+  background: var(--mts-surface);
+  border: 1px dashed var(--mts-border-strong);
+  border-radius: 14px;
+  color: var(--mts-text-muted);
+  text-align: center;
+}
+
+.cr-empty p { margin: 0; font-size: 0.92rem; }
+
+/* ── Request card list ── */
+.cr-list {
+  display: grid;
+  gap: 12px;
+}
+
+/* ── Individual request card ── */
+.cr-card {
+  background: var(--mts-surface);
+  border: 1px solid var(--mts-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--mts-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cr-card:hover {
+  border-color: var(--mts-border-strong);
+  box-shadow: var(--mts-shadow-elevated);
+}
+
+/* Left accent stripe based on status */
+.cr-card[data-status="pending"]  { border-left: 3px solid var(--mts-warning);  }
+.cr-card[data-status="approved"] { border-left: 3px solid var(--mts-success);  }
+.cr-card[data-status="rejected"] { border-left: 3px solid var(--mts-error, #ef7d86); }
+
+.cr-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ── Company name + requester ── */
+.cr-company-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mts-text-strong);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.cr-requester {
+  font-size: 0.84rem;
+  color: var(--mts-text-muted);
+  margin: 0;
+}
+
+.cr-requester strong {
+  color: var(--mts-text);
+  font-weight: 600;
+}
+
+/* ── Status pill ── */
+.cr-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: capitalize;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.cr-status-pill.pending {
+  background: color-mix(in srgb, var(--mts-warning) 14%, transparent);
+  border-color: color-mix(in srgb, var(--mts-warning) 28%, transparent);
+  color: var(--mts-warning);
+}
+
+.cr-status-pill.approved {
+  background: color-mix(in srgb, var(--mts-success) 14%, transparent);
+  border-color: color-mix(in srgb, var(--mts-success) 28%, transparent);
+  color: var(--mts-success);
+}
+
+.cr-status-pill.rejected {
+  background: color-mix(in srgb, var(--mts-error, #ef7d86) 12%, transparent);
+  border-color: color-mix(in srgb, var(--mts-error, #ef7d86) 24%, transparent);
+  color: var(--mts-error, #ef7d86);
+}
+
+/* ── Meta row (website / industry) ── */
+.cr-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.cr-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--mts-text-muted);
+}
+
+.cr-meta-item svg { color: var(--mts-accent-strong, var(--ts-accent)); }
+
+.cr-meta-label {
+  font-weight: 600;
+  color: var(--mts-text-muted);
+}
+
+.cr-meta-value {
+  color: var(--mts-text);
+  font-weight: 500;
+}
+
+.cr-meta-link {
+  color: var(--mts-accent-strong, var(--ts-accent));
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cr-meta-link:hover { text-decoration: underline; }
+
+/* ── Domain chips ── */
+.cr-domains-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cr-domains-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mts-text-muted);
+}
+
+.cr-domains-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cr-domain-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--mts-surface-muted);
+  border: 1px solid var(--mts-border);
+  color: var(--mts-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: "Manrope", monospace;
+}
+
+/* ── Action buttons ── */
+.cr-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.cr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  border: 1px solid var(--mts-border);
+  background: var(--mts-surface);
+  color: var(--mts-text);
+}
+
+.cr-btn:hover { background: var(--mts-surface-muted); }
+
+.cr-btn--approve {
+  background: color-mix(in srgb, var(--mts-success) 15%, var(--mts-surface));
+  border-color: color-mix(in srgb, var(--mts-success) 35%, var(--mts-border));
+  color: var(--mts-success);
+}
+
+.cr-btn--approve:hover {
+  background: color-mix(in srgb, var(--mts-success) 22%, var(--mts-surface));
+  border-color: var(--mts-success);
+}
+
+.cr-btn--reject {
+  background: color-mix(in srgb, var(--mts-error, #ef7d86) 10%, var(--mts-surface));
+  border-color: color-mix(in srgb, var(--mts-error, #ef7d86) 28%, var(--mts-border));
+  color: var(--mts-error, #ef7d86);
+}
+
+.cr-btn--reject:hover {
+  background: color-mix(in srgb, var(--mts-error, #ef7d86) 18%, var(--mts-surface));
+  border-color: var(--mts-error, #ef7d86);
+}
+
+/* ── Review modal overlay ── */
+.cr-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* ── Modal panel ── */
+.cr-modal {
+  width: min(480px, 100%);
+  background: var(--mts-surface);
+  border: 1px solid var(--mts-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--mts-text-strong) 18%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.cr-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid var(--mts-border);
+}
+
+/* ── Modal icon ── */
+.cr-modal-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.cr-modal-icon.approve {
+  background: color-mix(in srgb, var(--mts-success) 14%, var(--mts-surface-muted));
+  border-color: color-mix(in srgb, var(--mts-success) 28%, var(--mts-border));
+  color: var(--mts-success);
+}
+
+.cr-modal-icon.reject {
+  background: color-mix(in srgb, var(--mts-error, #ef7d86) 12%, var(--mts-surface-muted));
+  border-color: color-mix(in srgb, var(--mts-error, #ef7d86) 24%, var(--mts-border));
+  color: var(--mts-error, #ef7d86);
+}
+
+.cr-modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mts-text-strong);
+  margin: 0 0 4px;
+}
+
+.cr-modal-subtitle {
+  font-size: 0.86rem;
+  color: var(--mts-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Modal textarea ── */
+.cr-modal-body {
+  padding: 18px 22px;
+}
+
+.cr-modal-textarea {
+  width: 100%;
+  background: var(--mts-input-bg, var(--mts-surface)) !important;
+  border: 1px solid var(--mts-input-border, var(--mts-border)) !important;
+  border-radius: 10px !important;
+  color: var(--mts-text) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55;
+  resize: vertical;
+  padding: 12px 14px !important;
+  box-shadow: none !important;
+  min-height: 110px;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cr-modal-textarea::placeholder { color: var(--mts-text-muted) !important; }
+
+.cr-modal-textarea:focus {
+  border-color: color-mix(in srgb, var(--mts-accent-strong, var(--ts-accent)) 40%, var(--mts-border)) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mts-accent-strong, var(--ts-accent)) 10%, transparent) !important;
+  outline: none !important;
+}
+
+/* ── Modal actions ── */
+.cr-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--mts-border);
+  background: color-mix(in srgb, var(--mts-surface-muted) 40%, transparent);
+}
+
+.cr-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.cr-modal-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.cr-modal-btn.cancel {
+  background: var(--mts-surface);
+  border: 1px solid var(--mts-border);
+  color: var(--mts-text);
+}
+
+.cr-modal-btn.cancel:hover:not(:disabled) { background: var(--mts-surface-muted); }
+
+.cr-modal-btn.confirm.approve {
+  background: var(--mts-success);
+  border: 1px solid var(--mts-success);
+  color: #fff;
+}
+
+.cr-modal-btn.confirm.approve:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mts-success) 85%, #000);
+  border-color: color-mix(in srgb, var(--mts-success) 85%, #000);
+}
+
+.cr-modal-btn.confirm.reject {
+  background: var(--mts-error, #ef7d86);
+  border: 1px solid var(--mts-error, #ef7d86);
+  color: #fff;
+}
+
+.cr-modal-btn.confirm.reject:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mts-error, #ef7d86) 85%, #000);
+  border-color: color-mix(in srgb, var(--mts-error, #ef7d86) 85%, #000);
+}
+
+/* ── RTL ── */
+[dir="rtl"] .cr-header { flex-direction: row-reverse; }
+[dir="rtl"] .cr-card-head { flex-direction: row-reverse; }
+[dir="rtl"] .cr-meta-row { flex-direction: row-reverse; }
+[dir="rtl"] .cr-actions { flex-direction: row-reverse; }
+[dir="rtl"] .cr-modal-header { flex-direction: row-reverse; }
+[dir="rtl"] .cr-modal-actions { flex-direction: row-reverse; justify-content: flex-start; }
+[dir="rtl"] .cr-card[data-status="pending"]  { border-left: none; border-right: 3px solid var(--mts-warning); }
+[dir="rtl"] .cr-card[data-status="approved"] { border-left: none; border-right: 3px solid var(--mts-success); }
+[dir="rtl"] .cr-card[data-status="rejected"] { border-left: none; border-right: 3px solid var(--mts-error, #ef7d86); }

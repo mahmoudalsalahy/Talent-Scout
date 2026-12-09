@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-typecheck:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build shared package
+        run: npm run predev --if-present
+
+      - name: Type-check server
+        working-directory: server
+        run: npx tsc --noEmit
+
+      - name: Type-check client
+        working-directory: client
+        run: npx tsc --noEmit
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    needs: lint-typecheck
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build shared package
+        run: npm run predev --if-present
+
+      - name: Test server
+        working-directory: server
+        run: npm test
+
+      - name: Test client
+        working-directory: client
+        run: npm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: lint-typecheck
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build shared package
+        run: npm run predev --if-present
+
+      - name: Build client
+        working-directory: client
+        run: npm run build
+
+      - name: Build server
+        working-directory: server
+        run: npx tsc
+
+  ai-engine-check:
+    name: AI Engine Lint & Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai_engine
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test/lint deps
+        # The unit tests import only stdlib + requests + python-dotenv, so we
+        # avoid the heavy ML stack (torch / tensorflow / spaCy) here to keep CI
+        # fast and reliable.
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest flake8 requests python-dotenv
+
+      - name: Lint — critical errors (blocking)
+        # Real breakage only: syntax errors (E9), undefined names (F82), etc.
+        run: flake8 --select=E9,F63,F7,F82 --exclude=__pycache__,.venv,venv .
+
+      - name: Lint — full style (non-blocking)
+        # Pre-existing style debt; surfaced as a warning, not a gate.
+        run: flake8 --max-line-length=120 --exclude=__pycache__,.venv,venv . || true
+
+      - name: Run unit tests
+        run: pytest

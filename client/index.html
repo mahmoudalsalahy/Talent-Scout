@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Talent Scout - Intelligent Hiring</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
+    
+    <script>
+      (function() {
+        var lang = localStorage.getItem('ts_lang') || 'en';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        var theme = localStorage.getItem('ts_theme') || 'light';
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-public-theme', 'light');
+        }
+      })();
+    </script>
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self'; 
+      base-uri 'self';
+      object-src 'none';
+      form-action 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://accounts.google.com https://unpkg.com https://elevenlabs.io https://*.elevenlabs.io https://js.puter.com; 
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+      font-src 'self' https://fonts.gstatic.com; 
+      img-src 'self' data: https: blob:; 
+      connect-src 'self' http: https: ws: wss: https://accounts.google.com https://*.elevenlabs.io https://api.elevenlabs.io;
+      frame-src https://accounts.google.com https://*.elevenlabs.io;
+      media-src 'self' blob: https://*.elevenlabs.io;
+      worker-src 'self' blob: https://unpkg.com https://*.elevenlabs.io;
+      frame-ancestors 'none';
+    " />
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://js.puter.com/v2/" async defer data-puter-sdk="true"></script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/brand-logo.png" />
+    <meta name="theme-color" content="#23272d" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      src="https://unpkg.com/@elevenlabs/convai-widget-embed@latest/dist/index.js"
+      async
+      type="text/javascript"
+    ></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
